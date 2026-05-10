@@ -1,0 +1,16 @@
+Create a programming language where every thing is a Unicon type record and records can be defined as processes and executed
+
+ways to define a record
+
+basic record
+    name(attributes)
+
+definition
+    record name(attribute names)
+
+procedure
+    name(arguments):
+        records
+        end statement
+
+        

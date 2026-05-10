@@ -1,0 +1,43 @@
+program: decls endStatement
+
+decls: records
+    |
+
+records: record
+    | records record
+
+record: IDENT LPAREN attributes RPAREN
+    | RECORD IDENT LPAREN attributeNames RPAREN
+    | IDENT LPAREN arguments RPAREN COLON body
+
+attributes: 
+    | attributes attribute
+
+attribute: primitive
+    | expression
+    | list
+
+attributeNames:
+    | IDENT
+    | attributeNames COMMA IDENT
+
+arguments:
+    | IDENT
+    | arguments COMMA IDENT
+
+list:
+
+body:
+    |records endStatement
+
+endStatement: END LPAREN returnStatement RPAREN
+
+returnStatement: SUCCESS
+    FAIL
+    TERMINATE
+
+primitive: INTEGER
+    | REAL
+    | boolean
+    | ternary
+    | STRING
