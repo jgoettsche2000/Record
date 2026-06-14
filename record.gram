@@ -1,14 +1,19 @@
 program: decls endStatement
 
-decls: records
+decls: dataStructure
+    | acquire
+    | analysis
     |
 
+dataStructure: record
+    | list
+    | process
+    
 records: record
     | records record
 
 record: IDENT LPAREN attributes RPAREN
-    | RECORD IDENT LPAREN attributeNames RPAREN
-    | IDENT LPAREN arguments RPAREN COLON body
+    | RECORD IDENT LPAREN attributeNames RPAREN 
 
 attributes: 
     | attributes attribute
@@ -21,14 +26,13 @@ attributeNames:
     | IDENT
     | attributeNames COMMA IDENT
 
-arguments:
-    | IDENT
-    | arguments COMMA IDENT
+list: LBRACE RBRACE
+    | LBRACE info RBRACE
 
-list:
-
-body:
-    |records endStatement
+info: 
+    | primitive COMMA info
+    | list COMMA info
+    | record COMMA info
 
 endStatement: END LPAREN returnStatement RPAREN
 
@@ -41,3 +45,17 @@ primitive: INTEGER
     | boolean
     | ternary
     | STRING
+
+acquire : source
+
+analysis: data process
+
+process: IDENT LPAREN arguments RPAREN COLON body
+
+arguments:
+    | IDENT
+    | arguments COMMA IDENT
+
+body:
+    |records endStatement
+
