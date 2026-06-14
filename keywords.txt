@@ -1,0 +1,25 @@
+head:       head name(<header arguments>){<header contents>
+    meta:       meta {<meta contents}
+            }
+body:       body {<body contents>
+    footer:     footer name(<footer arguments>){<footer contents>}
+            }
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+symbols
+    ,   COMMA
+    (   LPAREN
+    )   RPAREN
+    {   LBRACK
+    }   RBRACK
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+tags
+    em(<content>)       <em>content</em>
+    par()               <p></p>
+    br()                <br>
+
+tag attributes
+
